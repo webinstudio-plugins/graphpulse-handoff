@@ -1,0 +1,81 @@
+.graph-card {
+  display: flex; flex-direction: column; overflow: hidden;
+  background-image: radial-gradient(light-dark(#d9e0f0, #2a3244) .85px, transparent .95px);
+  background-size: 17px 17px; background-position: 8px 6px; background-color: var(--canvas);
+}
+.map-tools, .legend {
+  display: flex; z-index: 1; align-items: center; justify-content: space-between; padding: 15px 17px 0; gap: 8px; flex-wrap: wrap;
+}
+.segment, .zoom { display: inline-flex; background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 3px; box-shadow: var(--shadow); }
+.segment button, .zoom button {
+  padding: 6px 11px; font-size: 12px; color: var(--subtle); border-radius: 6px; font-weight: 600; line-height: 1.3;
+}
+.zoom button { padding: 6px 8px; }
+.segment button[aria-pressed=true] { color: var(--accent); background: var(--accent-soft); }
+.zoom button:not(:disabled):hover, .segment button[aria-pressed=false]:not(:disabled):hover { background: var(--tint); color: var(--ink); }
+.canvas { display: grid; align-items: stretch; flex: 1; min-height: clamp(390px, 38vw, 535px); position: relative; }
+#network { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; cursor: grab; touch-action: none; user-select: none; }
+#network.dragging { cursor: grabbing; }
+.wires, .node text, .node path { pointer-events: none; }
+.wire, .node { transition: opacity .25s; }
+.wire { fill: none; stroke-linecap: round; stroke: var(--muted); opacity: .45; stroke-width: 1.5; }
+.owns { stroke: var(--tone); opacity: .61; stroke-width: 1.8; }
+.documents { stroke: var(--teal); opacity: .64; stroke-width: 1.7; stroke-dasharray: 4 4; }
+.relates { stroke: var(--muted); stroke-dasharray: 3 5; }
+.contributes, .writes { stroke: var(--accent); stroke-dasharray: 2 5; }
+.blocks { stroke: var(--danger); stroke-width: 1.9; opacity: .69; }
+#tip path { fill: var(--danger); }
+.wire.strong { stroke: var(--danger); stroke-width: 2.2; opacity: .9; }
+.wire.strong.documents, .wire.strong.contributes, .wire.backup { stroke: var(--teal); }
+.wire.downstream { stroke: var(--amber); }
+.wire.dim { opacity: .17; }
+.graph-only .wire.from-graph:not(.dim) { opacity: .9; }
+.node { text-anchor: middle; }
+.node.dim { opacity: .48; }
+.node.faint { opacity: .22; }
+.node[role=button] { cursor: pointer; }
+.node[role=button]:hover, .node:focus-visible { opacity: 1; }
+.node:focus-visible { border-radius: 8px; }
+.owner .halo { fill: var(--tone-soft); opacity: .75; }
+.owner .ring { fill: var(--card); stroke: var(--tone); stroke-width: 1.4; }
+.owner .core { fill: var(--tone); }
+.owner text.initials { fill: var(--card); font-weight: 700; font-size: 15px; letter-spacing: -.2px; }
+.owner-label { fill: var(--ink); font-weight: 650; font-size: 13px; paint-order: stroke; stroke: var(--canvas); stroke-width: 5px; stroke-linejoin: round; }
+.owner:hover .ring, .owner:focus .ring { stroke-width: 3px; }
+.node.exposed { --tone: var(--danger); --tone-soft: var(--risk); }
+.node.backup { --tone: var(--teal); --tone-soft: var(--teal-soft); }
+.node.downstream { --tone: var(--amber); --tone-soft: var(--caution); }
+.owner.exposed .halo, .owner.backup .halo { stroke: var(--tone); stroke-dasharray: 3 4; stroke-width: 1.4px; }
+.owner.exposed .ring, .owner.backup .ring { stroke-width: 2.5; }
+.ticket .chip { stroke: color-mix(in srgb, var(--tone) 35%, var(--line)); stroke-width: 1.2; fill: var(--card); }
+.ticket text { fill: var(--ink); font-size: 11.5px; font-weight: 650; }
+.ticket .key-dot { fill: var(--tone); }
+.ticket.high .key-dot { fill: var(--danger); }
+.ticket .gap-dot { fill: #ea9828; stroke: var(--card); stroke-width: 1.5; }
+.ticket.exposed .chip, .ticket.downstream .chip { fill: var(--tone-soft); stroke: var(--tone); stroke-width: 1.6; }
+.ticket:hover .chip, .ticket:focus .chip { stroke: var(--tone); stroke-width: 2.4; }
+.doc rect { stroke: var(--teal); stroke-width: 1.1; fill: var(--teal-soft); }
+.doc path { fill: none; stroke: var(--teal); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+.doc:hover rect, .doc:focus rect { stroke-width: 2.5; }
+.legend {
+  justify-content: center; color: var(--subtle); background: var(--card); border-top: 1px solid var(--line);
+  gap: 8px 20px; padding: 14px; font-size: 12px;
+}
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-flex; align-items: center; }
+.legend .blue { background: var(--accent); }
+.legend .green { background: var(--teal); border-radius: 2px; }
+.legend .red { background: var(--danger); }
+.legend .yellow, .legend .gap-key { background: #ea9828; }
+.legend .ticket-key { width: 13px; border: 1.3px solid var(--muted); border-radius: 3px; }
+.legend .arrow-key { font-size: 17px; font-style: normal; color: var(--danger); width: auto; }
+.legend .filter-note { color: var(--accent); }
+@media (max-width: 900px) {
+  .canvas { min-height: clamp(280px, 65vw, 515px); }
+}
+@media (max-width: 540px) {
+  .map-tools { padding: 10px 9px 0; }
+  .segment button { padding: 6px; }
+  .zoom button { padding: 6px 5px; }
+  .legend { gap: 6px 11px; padding: 10px; font-size: 11px; }
+}

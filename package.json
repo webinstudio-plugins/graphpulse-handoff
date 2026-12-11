@@ -1,0 +1,36 @@
+{
+  "name": "graphpulse-handoff",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "description": "Forge continuity maps, absence simulation and evidence-based handoffs for Jira and Confluence.",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "build": "npm run build:ui",
+    "build:ui": "node build-ui.mjs",
+    "test": "node --test tests/graphpulse.test.mjs",
+    "test:ui": "node --test tests/ui.test.mjs",
+    "check": "npm run build:ui && npm test && npm run test:ui && node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@forge/api": "^8.5.1",
+    "@forge/bridge": "^7.4.0",
+    "@forge/kvs": "^2.1.3",
+    "@forge/resolver": "^2.0.2"
+  },
+  "overrides": {
+    "css-what": "8.1.0",
+    "glob": "14.0.9",
+    "prosemirror-view": "1.42.3"
+  },
+  "devDependencies": {
+    "@forge/manifest": "13.10.0",
+    "esbuild": "^0.28.2",
+    "graphql": "^16.11.0",
+    "jsdom": "^27.4.0",
+    "yaml": "^2.9.1"
+  }
+}

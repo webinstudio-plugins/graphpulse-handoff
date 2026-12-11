@@ -1,0 +1,11 @@
+node_modules/
+.local/
+.env
+.env.*
+coverage/
+*.log
+*.tmp
+.DS_Store
+
+codex_build_report.md
+demo_assets/

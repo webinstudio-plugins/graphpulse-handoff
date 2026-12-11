@@ -1,0 +1,22 @@
+:root { background: var(--card); }
+.panel { padding: 4px 2px 10px; }
+.panel .topbar { margin-bottom: 16px; }
+.panel .brand { font-size: 16px; }
+.panel .brand img { width: 27px; height: 27px; }
+.panel-sections { display: grid; gap: 20px; grid-template-columns: 1fr 1fr; }
+.panel-sections .detail-section { min-width: 0; border-bottom: none; }
+.panel-backup { background: var(--teal-soft); padding: 16px; border-radius: 11px; }
+.panel-backup .eyebrow { color: var(--teal); margin-bottom: 12px; }
+.recommendation-content { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.panel .save-line { max-width: 265px; margin-top: 0; flex: none; }
+.panel .save-hint { font-size: 11px; }
+@media (max-width: 660px) {
+  .panel-sections { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .panel-sections .detail-section + .detail-section { border-top: 1px solid var(--faint); }
+  .recommendation-content { display: grid; }
+  .recommendation-content .save-line { max-width: none; }
+}
+@media (max-width: 360px) {
+  .panel .brand { font-size: 14px; }
+  .panel .project-key { max-width: 74px; }
+}

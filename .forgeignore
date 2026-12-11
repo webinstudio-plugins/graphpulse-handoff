@@ -1,0 +1,8 @@
+.local/
+tests/
+scripts/
+ui/
+coverage/
+*.md
+*.log
+.env*
